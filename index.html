@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة الطعام</title>
+    <meta name="description" content="قائمة الطعام الكاملة">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    :root {
+        --primary: #8B4513;
+        --primary-dark: #5D2E0C;
+        --primary-light: #A0522D;
+        --secondary: #D2691E;
+        --accent: #CD853F;
+        --accent-light: #DEB887;
+        --light: #FFF5E6;
+        --lighter: #FFFAF0;
+        --dark: #3E2723;
+        --text: #2C1810;
+        --text-light: #6B4F3F;
+        --gold: #FFD700;
+        --gold-light: #FFF0B5;
+        --shadow-sm: 0 4px 15px rgba(139, 69, 19, 0.1);
+        --shadow-md: 0 8px 25px rgba(139, 69, 19, 0.15);
+        --shadow-lg: 0 15px 35px rgba(139, 69, 19, 0.2);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --border-radius: 24px;
+        --border-radius-sm: 16px;
+        --gradient-primary: linear-gradient(145deg, #8B4513, #A0522D, #CD853F);
+        --gradient-gold: linear-gradient(145deg, #FFD700, #FFA500);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Cairo', sans-serif;
+        line-height: 1.6;
+        color: var(--text);
+        background: var(--lighter);
+        min-height: 100vh;
+        direction: rtl;
+        text-align: right;
+        position: relative;
+    }
+
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.03"><path d="M20,20 Q40,10 60,20 Q80,30 70,50 Q60,70 40,70 Q20,70 30,40 Q25,25 20,20" fill="%238B4513"/><path d="M70,70 Q85,60 90,75 Q95,90 80,85 Q70,85 70,70" fill="%23D2691E"/></svg>');
+        background-size: 150px 150px;
+        background-repeat: repeat;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Header مع لوجو كبير وزخرفة */
+    header {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 1.5rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: var(--shadow-lg);
+        border-bottom: 4px solid var(--gold);
+        backdrop-filter: blur(10px);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* زخارف الهيدر */
+    header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 30%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+        pointer-events: none;
+    }
+
+    header::after {
+        content: '✦ ✦ ✦';
+        position: absolute;
+        bottom: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: var(--gold);
+        font-size: 1.2rem;
+        letter-spacing: 8px;
+        opacity: 0.5;
+        white-space: nowrap;
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem 0;
+        position: relative;
+        z-index: 2;
+    }
+
+    .logo-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        padding: 2rem;
+    }
+
+    /* زخارف حول اللوجو */
+    .logo-container::before {
+        content: '✧';
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        font-size: 3rem;
+        color: var(--gold);
+        opacity: 0.3;
+        transform: rotate(15deg);
+        animation: sparkle 3s infinite;
+    }
+
+    .logo-container::after {
+        content: '✧';
+        position: absolute;
+        bottom: -10px;
+        left: -10px;
+        font-size: 3rem;
+        color: var(--gold);
+        opacity: 0.3;
+        transform: rotate(-15deg);
+        animation: sparkle 3s infinite 1.5s;
+    }
+
+    /* زخارف جانبية */
+    .logo-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ornament-left, .ornament-right {
+        position: absolute;
+        font-size: 2.5rem;
+        color: var(--gold);
+        opacity: 0.6;
+        text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        animation: float 3s ease-in-out infinite;
+    }
+
+    .ornament-left {
+        left: -60px;
+        transform: rotate(-10deg);
+    }
+
+    .ornament-right {
+        right: -60px;
+        transform: rotate(10deg);
+        animation-delay: 1s;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(-10deg); }
+        50% { transform: translateY(-10px) rotate(-5deg); }
+    }
+
+    @keyframes sparkle {
+        0%, 100% { opacity: 0.3; transform: rotate(15deg) scale(1); }
+        50% { opacity: 0.8; transform: rotate(25deg) scale(1.2); }
+    }
+
+    .logo-image {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 6px solid var(--gold);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(255, 215, 0, 0.3);
+        transition: var(--transition);
+        background: white;
+        padding: 8px;
+        position: relative;
+        z-index: 3;
+        animation: logoGlow 3s infinite;
+    }
+
+    @keyframes logoGlow {
+        0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(255, 215, 0, 0.3); }
+        50% { box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 0 8px rgba(255, 215, 0, 0.5); }
+    }
+
+    .logo-image:hover {
+        transform: rotate(5deg) scale(1.1);
+        border-color: white;
+        box-shadow: 0 20px 40px rgba(255, 215, 0, 0.5), 0 0 0 6px rgba(255, 215, 0, 0.6);
+    }
+
+    /* زخارف إضافية */
+    .header-pattern {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 20px,
+            rgba(255, 215, 0, 0.03) 20px,
+            rgba(255, 215, 0, 0.03) 40px
+        );
+        pointer-events: none;
+    }
+
+    .header-border {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        border: 2px dashed rgba(255, 215, 0, 0.2);
+        border-radius: 50px;
+        pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+        .logo-image {
+            width: 150px;
+            height: 150px;
+        }
+        
+        .ornament-left, .ornament-right {
+            font-size: 2rem;
+        }
+        
+        .ornament-left { left: -40px; }
+        .ornament-right { right: -40px; }
+    }
+
+    @media (max-width: 480px) {
+        header { padding: 1rem 0; }
+        
+        .logo-image {
+            width: 130px;
+            height: 130px;
+        }
+        
+        .ornament-left, .ornament-right {
+            display: none;
+        }
+        
+        .logo-container::before,
+        .logo-container::after {
+            font-size: 2rem;
+        }
+    }
+
+    /* باقي التصميم كما هو */
+    .menu-page {
+        padding: 3rem 0 5rem;
+    }
+
+    .page-title {
+        text-align: center;
+        margin-bottom: 3rem;
+        color: var(--dark);
+        position: relative;
+        padding-bottom: 1.5rem;
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .page-title::before {
+        content: '★';
+        position: absolute;
+        top: -20px;
+        right: 50%;
+        transform: translateX(50%);
+        color: var(--gold);
+        font-size: 2rem;
+        text-shadow: 0 2px 10px rgba(255, 215, 0, 0.5);
+    }
+
+    .page-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        right: 50%;
+        transform: translateX(50%);
+        width: 180px;
+        height: 4px;
+        background: var(--gradient-primary);
+        border-radius: 4px;
+        box-shadow: 0 2px 10px rgba(139, 69, 19, 0.3);
+    }
+
+    /* Category Filters */
+    .category-filters {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-bottom: 4rem;
+        position: relative;
+    }
+
+    @media (min-width: 576px) {
+        .category-filters {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+    }
+
+    .filter-btn {
+        padding: 1rem 1.8rem;
+        background: white;
+        border: 2px solid transparent;
+        border-radius: 50px;
+        font-family: 'Cairo', sans-serif;
+        font-weight: 600;
+        font-size: 1rem;
+        color: var(--text);
+        cursor: pointer;
+        transition: var(--transition);
+        min-width: 100%;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        white-space: nowrap;
+        box-shadow: var(--shadow-sm);
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(white, white) padding-box,
+                    var(--gradient-primary) border-box;
+    }
+
+    .filter-btn::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(139, 69, 19, 0.1);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+        z-index: 0;
+    }
+
+    .filter-btn:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+
+    .filter-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-lg);
+        color: var(--primary);
+        border-color: var(--primary);
+    }
+
+    .filter-btn.active {
+        background: var(--gradient-primary);
+        color: white;
+        border-color: var(--gold);
+        box-shadow: 0 8px 25px rgba(139, 69, 19, 0.3);
+    }
+
+    .filter-btn.active i {
+        color: var(--gold);
+    }
+
+    .filter-btn i {
+        font-size: 1.2rem;
+        transition: var(--transition);
+        position: relative;
+        z-index: 1;
+    }
+
+    @media (min-width: 576px) {
+        .filter-btn {
+            min-width: 200px;
+            flex: 0 1 auto;
+        }
+    }
+
+    /* Menu Categories */
+    .menu-category {
+        display: none;
+        animation: slideIn 0.5s ease;
+    }
+
+    .menu-category.active {
+        display: block;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Category Header */
+    .category-header {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 2rem;
+        border-radius: var(--border-radius);
+        margin: 2rem 0 2.5rem;
+        text-align: center;
+        box-shadow: var(--shadow-lg);
+        border: 2px solid var(--gold);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .category-header::before {
+        content: '★';
+        position: absolute;
+        top: -20px;
+        right: -20px;
+        font-size: 8rem;
+        color: rgba(255, 215, 0, 0.1);
+        transform: rotate(15deg);
+    }
+
+    .category-header::after {
+        content: '★';
+        position: absolute;
+        bottom: -40px;
+        left: -20px;
+        font-size: 10rem;
+        color: rgba(255, 215, 0, 0.1);
+        transform: rotate(-15deg);
+    }
+
+    .category-header h3 {
+        margin: 0;
+        font-size: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        position: relative;
+        z-index: 1;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Subcategory Header */
+    .subcategory-header {
+        background: linear-gradient(90deg, var(--primary-light), var(--secondary), var(--primary-light));
+        color: white;
+        padding: 1.2rem 2rem;
+        border-radius: var(--border-radius-sm);
+        margin: 2rem 0 1.8rem;
+        text-align: right;
+        border-right: 6px solid var(--gold);
+        box-shadow: var(--shadow-md);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .subcategory-header h4 {
+        margin: 0;
+        font-size: 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .subcategory-header h4 i {
+        color: var(--gold);
+        font-size: 1.6rem;
+    }
+
+    /* Menu Items Grid */
+    .menu-items-with-images {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem;
+    }
+
+    @media (min-width: 576px) {
+        .menu-items-with-images {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .menu-items-with-images {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+        }
+    }
+
+    @media (min-width: 992px) {
+        .menu-items-with-images {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+    }
+
+    @media (min-width: 1200px) {
+        .menu-items-with-images {
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2rem;
+        }
+    }
+
+    /* Menu Item Card */
+    .menu-item-card {
+        background: white;
+        border-radius: var(--border-radius-sm);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        border: 1px solid rgba(205, 133, 63, 0.2);
+        position: relative;
+        backdrop-filter: blur(10px);
+    }
+
+    .menu-item-card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--gradient-primary);
+        transform: scaleX(0);
+        transition: var(--transition);
+        transform-origin: right;
+    }
+
+    .menu-item-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary);
+    }
+
+    .menu-item-card:hover::after {
+        transform: scaleX(1);
+    }
+
+    /* Special Badge */
+    .special-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: var(--gradient-gold);
+        color: var(--dark);
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        z-index: 10;
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        border: 2px solid white;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        animation: glow 2s infinite;
+    }
+
+    @keyframes glow {
+        0%, 100% { box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3); }
+        50% { box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6); }
+    }
+
+    .special-badge i {
+        font-size: 0.9rem;
+        color: var(--dark);
+    }
+
+    /* Item Image */
+    .item-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+        transition: var(--transition);
+        border-bottom: 3px solid transparent;
+    }
+
+    .menu-item-card:hover .item-image {
+        transform: scale(1.05);
+        border-bottom-color: var(--gold);
+    }
+
+    @media (min-width: 576px) {
+        .item-image {
+            height: 220px;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .item-image {
+            height: 240px;
+        }
+    }
+
+    /* Item Content */
+    .item-content {
+        padding: 1.5rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(180deg, white, var(--lighter));
+    }
+
+    .item-name {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        color: var(--dark);
+        line-height: 1.5;
+        flex-grow: 1;
+        font-weight: 700;
+        text-align: center;
+        position: relative;
+        padding-bottom: 0.8rem;
+    }
+
+    .item-name::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        right: 25%;
+        width: 50%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .item-price {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--primary);
+        text-align: center;
+        background: linear-gradient(145deg, var(--gold-light), var(--light));
+        padding: 0.8rem;
+        border-radius: 12px;
+        border: 2px solid var(--accent);
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3rem;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+    }
+
+    .menu-item-card:hover .item-price {
+        background: var(--gradient-primary);
+        color: white;
+        border-color: var(--gold);
+    }
+
+    .item-price::before {
+        content: 'ج.م';
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-light);
+        transition: var(--transition);
+    }
+
+    .menu-item-card:hover .item-price::before {
+        color: var(--gold-light);
+    }
+
+    /* Footer - تصميم مبسط مع زخارف */
+    footer {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 2rem 0;
+        margin-top: auto;
+        border-top: 4px solid var(--gold);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    footer::before {
+        content: '✦ ✦ ✦';
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: var(--gold);
+        font-size: 1.2rem;
+        letter-spacing: 8px;
+        opacity: 0.3;
+    }
+
+    .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .footer-logo {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid var(--gold);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        background: white;
+        padding: 5px;
+        transition: var(--transition);
+    }
+
+    .footer-logo:hover {
+        transform: rotate(5deg) scale(1.1);
+        border-color: white;
+    }
+
+    .copyright {
+        padding-top: 1.5rem;
+        margin-top: 1.5rem;
+        border-top: 2px solid rgba(255, 255, 255, 0.2);
+        opacity: 0.9;
+        font-size: 0.95rem;
+        width: 100%;
+    }
+
+    /* Responsive */
+    @media (max-width: 575px) {
+        .category-filters {
+            flex-direction: row;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            margin-left: -1.5rem;
+            margin-right: -1.5rem;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--light);
+        }
+        
+        .category-filters::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .category-filters::-webkit-scrollbar-track {
+            background: rgba(205, 133, 63, 0.1);
+            border-radius: 10px;
+        }
+        
+        .category-filters::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 10px;
+        }
+        
+        .filter-btn {
+            min-width: 240px;
+            flex-shrink: 0;
+        }
+        
+        .page-title {
+            font-size: 2rem;
+        }
+    }
+
+    /* قسم الشيشة */
+    #shisha .menu-items-with-images {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    @media (min-width: 350px) and (max-width: 575px) {
+        #shisha .menu-items-with-images {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+    }
+
+    @media (min-width: 576px) {
+        #shisha .menu-items-with-images {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+    }
+
+    @media (min-width: 768px) {
+        #shisha .menu-items-with-images {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+        }
+    }
+
+    @media (min-width: 992px) {
+        #shisha .menu-items-with-images {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+    }
+
+    @media (min-width: 1200px) {
+        #shisha .menu-items-with-images {
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2rem;
+        }
+    }
+
+    #shisha .item-image {
+        height: auto;
+        aspect-ratio: 3/4;
+        object-fit: contain;
+        background: linear-gradient(145deg, #fff, #f5e6d3);
+        padding: 1rem;
+    }
+
+    #shisha .item-price {
+        font-size: 1.4rem;
+    }
+    </style>
+</head>
+<body>
+    <!-- Header مع لوجو كبير وزخرفة -->
+    <header>
+        <div class="header-pattern"></div>
+        <div class="header-border"></div>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo-wrapper">
+                        <span class="ornament-left">✧</span>
+                        <!-- أضف صورة الشعار هنا - استبدل الرابط برابط صورتك -->
+                        <img src="images/logoooo.jpg" alt="الشعار" class="logo-image" id="logoImage">
+                        <span class="ornament-right">✧</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- باقي المحتوى كما هو -->
+    <main>
+        <!-- Menu Page -->
+        <section class="menu-page">
+            <div class="container">
+                <h1 class="page-title">قائمة الطعام والمشروبات</h1>
+                
+                <!-- Category Filters -->
+                <div class="category-filters" id="categoryFilters">
+                    <button class="filter-btn active" onclick="showCategory('hot')">
+                        <i class="fas fa-mug-hot"></i> المشروبات الساخنة
+                    </button>
+                    <button class="filter-btn" onclick="showCategory('hot-special')">
+                        <i class="fas fa-fire"></i> الساخنة الخاصة
+                    </button>
+                    <button class="filter-btn" onclick="showCategory('cold')">
+                        <i class="fas fa-glass-whiskey"></i> المشروبات الباردة
+                    </button>
+                    <button class="filter-btn" onclick="showCategory('cold-special')">
+                        <i class="fas fa-cocktail"></i> الباردة الخاصة
+                    </button>
+                    <button class="filter-btn" onclick="showCategory('fresh-juices')">
+                        <i class="fas fa-glass-whiskey"></i> العصائر الفريش
+                    </button>
+                    <button class="filter-btn" onclick="showCategory('espresso-cold')">
+                        <i class="fas fa-coffee"></i> إسبريسو وباردة
+                    </button>
+                    <button class="filter-btn" onclick="showCategory('croissant')">
+                        <i class="fas fa-bread-slice"></i> كرواسون ومنقوشات
+                    </button>
+                    <button class="filter-btn" onclick="showCategory('shisha')">
+                        <i class="fas fa-smoking"></i> النرجيلة (الشيشة)
+                    </button>
+                    <button class="filter-btn" onclick="showCategory('Msrobat khasa')">
+                        <i class="fas fa-gift"></i> عروض خاصة
+                    </button>
+                </div>
+                
+                <!-- Menu Items Area (نفس المحتوى السابق) -->
+                <div class="menu-items-area">
+                    
+                    <!-- المشروبات الساخنة -->
+                    <div id="hot" class="menu-category active">
+                        <div class="category-header">
+                            <h3><i class="fas fa-mug-hot"></i> المشروبات الساخنة</h3>
+                        </div>
+                        
+                        <!-- شاي وأعشاب -->
+                        <div class="subcategory-header">
+                            <h4><i class="fas fa-leaf"></i> شاي وأعشاب</h4>
+                        </div>
+                        
+                        <div class="menu-items-with-images">
+                            <div class="menu-item-card">
+                                <img src="images/شاي.jpeg" alt="شاي عادي" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=شاي+عادي'">
+                                <div class="item-content">
+                                    <h3 class="item-name">شاي عادي</h3>
+                                    <div class="item-price">10</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/ينسون.jpg" alt="ليسون" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ليسون'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ليسون</h3>
+                                    <div class="item-price">10</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/كركديه.jpg" alt="كركديه ساخن" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كركديه'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كركديه ساخن</h3>
+                                    <div class="item-price">10</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/جنزبيل.jpeg" alt="جنزبيل" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=جنزبيل'">
+                                <div class="item-content">
+                                    <h3 class="item-name">جنزبيل</h3>
+                                    <div class="item-price">10</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/قرفه.jpeg" alt="قرفة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=قرفة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">قرفة</h3>
+                                    <div class="item-price">10</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/قرنفل.jpeg" alt="قرنفل" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=قرنفل'">
+                                <div class="item-content">
+                                    <h3 class="item-name">قرنفل</h3>
+                                    <div class="item-price">10</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/نعناع.jpeg" alt="نعناع" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=نعناع'">
+                                <div class="item-content">
+                                    <h3 class="item-name">نعناع</h3>
+                                    <div class="item-price">10</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شاي احمد تي فراوله.jpeg" alt="شاي فراولة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=شاي+فراولة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">شاي احمد تي فراولة</h3>
+                                    <div class="item-price">15</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شاي احمد تي تفاح.jpeg" alt="شاي تفاح" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=شاي+تفاح'">
+                                <div class="item-content">
+                                    <h3 class="item-name">شاي احمد تي تفاح</h3>
+                                    <div class="item-price">15</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شاي احمد تي فواكه.jpeg" alt="شاي فواكه" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=شاي+فواكه'">
+                                <div class="item-content">
+                                    <h3 class="item-name">شاي احمد تي فواكه</h3>
+                                    <div class="item-price">15</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- قهوة ومشروبات دافئة -->
+                        <div class="subcategory-header">
+                            <h4><i class="fas fa-coffee"></i> قهوة ومشروبات دافئة</h4>
+                        </div>
+                        
+                        <div class="menu-items-with-images">
+                            <div class="menu-item-card">
+                                <img src="images/كابتشينو.jpg" alt="كابتشينو موكا" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كابتشينو+موكا'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كابتشينو موكا</h3>
+                                    <div class="item-price">25</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/كابتشينو.jpg" alt="كابتشينو حليب" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كابتشينو+حليب'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كابتشينو حليب</h3>
+                                    <div class="item-price">25</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/نسكافيه بالشوكلاتته.jpeg" alt="كابتشينو شوكولاتة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كابتشينو+شوكولاتة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كابتشينو شوكولاتة</h3>
+                                    <div class="item-price">30</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/نسكافيه بلاك.jpg" alt="نسكافيه بلاك" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=نسكافيه+بلاك'">
+                                <div class="item-content">
+                                    <h3 class="item-name">نسكافيه بلاك</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/نسكافيه عادي.jpeg" alt="نسكافيه عادي" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=نسكافيه+عادي'">
+                                <div class="item-content">
+                                    <h3 class="item-name">نسكافيه عادي</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/هوت شوكليت.jpg" alt="هوت شوكولاتة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=هوت+شوكولاتة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">هوت شوكولاتة</h3>
+                                    <div class="item-price">30</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/كوفي مكس.jpeg" alt="كوفي ميكس" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كوفي+ميكس'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كوفي ميكس</h3>
+                                    <div class="item-price">25</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/قهوه ابو عوف.jpeg" alt="قهوة أبو عوف" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=قهوة+أبو+عوف'">
+                                <div class="item-content">
+                                    <h3 class="item-name">قهوة أبو عوف</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/قهوه الدله.jpeg" alt="قهوة الدلة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=قهوة+الدلة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">قهوة الدلة</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/قهوه الشاطر.jpeg" alt="قهوة الشاطري" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=قهوة+الشاطري'">
+                                <div class="item-content">
+                                    <h3 class="item-name">قهوة الشاطري</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/قهوه العميد.jpeg" alt="قهوة العميد" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=قهوة+العميد'">
+                                <div class="item-content">
+                                    <h3 class="item-name">قهوة العميد</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- أخرى -->
+                        <div class="subcategory-header">
+                            <h4><i class="fas fa-utensils"></i> أخرى</h4>
+                        </div>
+                        
+                        <div class="menu-items-with-images">
+                            <div class="menu-item-card">
+                                <img src="images/اندومي.jpg" alt="إندومي" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=إندومي'">
+                                <div class="item-content">
+                                    <h3 class="item-name">إندومي</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- المشروبات الساخنة الخاصة -->
+                    <div id="hot-special" class="menu-category">
+                        <div class="category-header">
+                            <h3><i class="fas fa-fire"></i> المشروبات الساخنة الخاصة</h3>
+                        </div>
+                        
+                        <div class="menu-items-with-images">
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/كيكه الهبه.jpeg" alt="كبكم الهيه" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كيكه+الهبه'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كيكه الهبه</h3>
+                                    <div class="item-price">25</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/شوكليت باللوتس والكراميل.jpeg" alt="شوكليت بالوتس والكراميل" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=شوكليت+بالوتس'">
+                                <div class="item-content">
+                                    <h3 class="item-name">شوكليت بالوتس والكراميل</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/سحلب ساده.jpg" alt="سحلب سادة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=سحلب+سادة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">سحلب سادة</h3>
+                                    <div class="item-price">25</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/سحلب مكسرات.jpg" alt="سحلب مكسرات" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=سحلب+مكسرات'">
+                                <div class="item-content">
+                                    <h3 class="item-name">سحلب مكسرات</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/سحلب فواكه.jpg" alt="سحلب فواكه" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=سحلب+فواكه'">
+                                <div class="item-content">
+                                    <h3 class="item-name">سحلب فواكه</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/سحلب نوتيلا.jpg" alt="سحلب نوتيلا" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=سحلب+نوتيلا'">
+                                <div class="item-content">
+                                    <h3 class="item-name">سحلب نوتيلا</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- المشروبات الباردة -->
+                    <div id="cold" class="menu-category">
+                        <div class="category-header">
+                            <h3><i class="fas fa-glass-whiskey"></i> المشروبات الباردة</h3>
+                        </div>
+                        
+                        <!-- مشروبات غازية -->
+                        <div class="subcategory-header">
+                            <h4><i class="fas fa-wine-bottle"></i> مشروبات غازية</h4>
+                        </div>
+                        
+                        <div class="menu-items-with-images">
+                            <div class="menu-item-card">
+                                <img src="images/ستينج.jpg" alt="ستينج" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ستينج'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ستينج</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/كولا.jpeg" alt="كولا" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كولا'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كولا</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شويبس.jpg" alt="شويبس" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=شويبس'">
+                                <div class="item-content">
+                                    <h3 class="item-name">شويبس (رمان/يوسفي/أناناس/خوخ)</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/بريل.jpg" alt="بريل" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=بريل'">
+                                <div class="item-content">
+                                    <h3 class="item-name">بريل</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/تويست.jpg" alt="تويست" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=تويست'">
+                                <div class="item-content">
+                                    <h3 class="item-name">تويست (عادي/توت)</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/اسبرايت.jpeg" alt="سبرايت" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=سبرايت'">
+                                <div class="item-content">
+                                    <h3 class="item-name">سبرايت</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/فانتا.jpeg" alt="فانتا" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=فانتا'">
+                                <div class="item-content">
+                                    <h3 class="item-name">فانتا</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/فيروز.jpg" alt="فيروز" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=فيروز'">
+                                <div class="item-content">
+                                    <h3 class="item-name">فيروز</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/زبدو.jpeg" alt="زبادو" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=زبادو'">
+                                <div class="item-content">
+                                    <h3 class="item-name">زبادو</h3>
+                                    <div class="item-price">25</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/مياه صغيره.jpg" alt="ماء صغير" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ماء+صغير'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ماء صغير</h3>
+                                    <div class="item-price">5</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/مياه كبيره.jpg" alt="ماء كبير" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ماء+كبير'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ماء كبير</h3>
+                                    <div class="item-price">10</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- المشروبات الباردة الخاصة -->
+                    <div id="cold-special" class="menu-category">
+                        <div class="category-header">
+                            <h3><i class="fas fa-cocktail"></i> المشروبات الباردة الخاصة</h3>
+                        </div>
+                        
+                        <!-- ميلك شيك -->
+                        <div class="subcategory-header">
+                            <h4><i class="fas fa-blender"></i> ميلك شيك</h4>
+                        </div>
+                        
+                        <div class="menu-items-with-images">
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ميلك نوتيلا.jpg" alt="مبلك نوتيل" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ميلك+نوتيلا'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ميلك نوتيلا</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ميلك كراميل.jpg" alt="مبلك كراميل" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ميلك+كراميل'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ميلك كراميل</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ميلك خوخ.jpg" alt="مبلك خوخ" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ميلك+خوخ'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ميلك خوخ</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ملك تشيك بلو بيري.jpg" alt="مبلك بلو بيري" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ميلك+بلو+بيري'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ميلك بلو بيري</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ميلك لوتس.jpg" alt="مبلك لوتس" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ميلك+لوتس'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ميلك لوتس</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ميلك سنيكرز.jpg" alt="مبلك سنيكوز" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ميلك+سنيكرز'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ميلك سنيكرز</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/فراولة.jpg" alt="فراولة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=فراولة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">فراولة</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ميلك مانجا.jpg" alt="ميلك مانجا" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ميلك+مانجا'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ميلك مانجا</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ميلك فانيليا.jpg" alt="ميلك فانيلا" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ميلك+فانيليا'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ميلك فانيلا</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ميلك جلاكسي.jpg" alt="ميلك جلاكسي" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ميلك+جلاكسي'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ميلك جلاكسي</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ميلك كيت كات.jpg" alt="ميلك كيت كات" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ميلك+كيت+كات'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ميلك كيت كات</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ملك تشيك اوريو.jpg" alt="أوربو" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=أوريو'">
+                                <div class="item-content">
+                                    <h3 class="item-name">أوريو</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- العصائر الفريش -->
+                    <div id="fresh-juices" class="menu-category">
+                        <div class="category-header">
+                            <h3><i class="fas fa-glass-whiskey"></i> العصائر الفريش</h3>
+                        </div>
+                        
+                        <div class="menu-items-with-images">
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/خوخ موسمي.jpg" alt="خوخ موسمي" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=خوخ+موسمي'">
+                                <div class="item-content">
+                                    <h3 class="item-name">خوخ موسمي</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/مانجو.jpg" alt="مانجو" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=مانجو'">
+                                <div class="item-content">
+                                    <h3 class="item-name">مانجو</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/فراولة.jpg" alt="فراولة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=فراولة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">فراولة</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/جوافا.jpg" alt="جوافة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=جوافة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">جوافة</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/برتقال.jpg" alt="برتقال" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=برتقال'">
+                                <div class="item-content">
+                                    <h3 class="item-name">برتقال</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/بطيخ.jpg" alt="بطيخ" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=بطيخ'">
+                                <div class="item-content">
+                                    <h3 class="item-name">بطيخ</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/موز بالحليب.jpg" alt="موز حليب" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=موز+بالحليب'">
+                                <div class="item-content">
+                                    <h3 class="item-name">موز حليب</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/فراولة بالحليب.jpg" alt="فراولة حليب" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=فراولة+بالحليب'">
+                                <div class="item-content">
+                                    <h3 class="item-name">فراولة حليب</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/جوافا بالحليب.jpg" alt="جوافة حليب" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=جوافة+بالحليب'">
+                                <div class="item-content">
+                                    <h3 class="item-name">جوافة حليب</h3>
+                                    <div class="item-price">70</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ليمون.jpg" alt="ليمون" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ليمون'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ليمون</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ليمون فرنساوي.jpg" alt="ليمون فرنساوي" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ليمون+فرنساوي'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ليمون فرنساوي</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ليمون نعناع.jpg" alt="ليمون نعناع" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ليمون+نعناع'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ليمون نعناع</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ليمون ايطالي.jpg" alt="ليمون إيطالي" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ليمون+إيطالي'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ليمون إيطالي</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/كيوي.jpg" alt="كيوي" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كيوي'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كيوي</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                             
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/عناب سااقع.jpeg" alt="عناب ساقع" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=عناب+ساقع'">
+                                <div class="item-content">
+                                    <h3 class="item-name">عناب ساقع</h3>
+                                    <div class="item-price">30</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- إسبريسو ومشروبات باردة -->
+                    <div id="espresso-cold" class="menu-category">
+                        <div class="category-header">
+                            <h3><i class="fas fa-coffee"></i> إسبريسو ومشروبات باردة</h3>
+                        </div>
+                        
+                        <div class="menu-items-with-images">
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ايس اسبريسو.jpg" alt="ايس إسبريسو" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ايس+إسبريسو'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ايس إسبريسو</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ايس كوفي.jpg" alt="ايس كوفي" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ايس+كوفي'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ايس كوفي</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ايس موكا.jpg" alt="ايس موكا" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ايس+موكا'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ايس موكا</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ايس شوكليت.jpg" alt="ايس شوكولاتة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ايس+شوكولاتة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ايس شوكولاتة</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/ايس كراميل موكاتو.jpg" alt="ايس كراميل موكاتو" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ايس+كراميل+موكاتو'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ايس كراميل موكاتو</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-star"></i> مميز</div>
+                                <img src="images/فرابتشينو كراميل.jpg" alt="فرابتشينو كراميل" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=فرابتشينو+كراميل'">
+                                <div class="item-content">
+                                    <h3 class="item-name">فرابتشينو كراميل</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- كرواسون ومنقوشات -->
+                    <div id="croissant" class="menu-category">
+                        <div class="category-header">
+                            <h3><i class="fas fa-bread-slice"></i> كرواسون ومنقوشات</h3>
+                        </div>
+                        
+                        <div class="menu-items-with-images">
+                            <div class="menu-item-card">
+                                <img src="images/كروسو جبنه.jpeg" alt="كرواسون جبنة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كرواسون+جبنة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كرواسون جبنة</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/كروسو شكلاته.jpeg" alt="كرواسون شوكولاتة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كرواسون+شوكولاتة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كرواسون شوكولاتة</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/كرواسون جبنه رومي.jpeg" alt="كرواسون جبنة رومي" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كرواسون+جبنة+رومي'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كرواسون جبنة رومي</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/فينو.jpeg" alt="فينو سادة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=فينو+سادة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">فينو سادة</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/فينو جبنه.jpeg" alt="فينو جبنة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=فينو+جبنة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">فينو جبنة</h3>
+                                    <div class="item-price">20</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- النرجيلة (الشيشة) -->
+                    <div id="shisha" class="menu-category">
+                        <div class="category-header">
+                            <h3><i class="fas fa-smoking"></i> النرجيلة (الشيشة)</h3>
+                        </div>
+                        
+                        <!-- معسل -->
+                        <div class="subcategory-header">
+                            <h4><i class="fas fa-fire"></i> معسل</h4>
+                        </div>
+                        
+                        <div class="menu-items-with-images">
+                            <div class="menu-item-card">
+                                <img src="images/شيشه اص.jpeg" alt="معسل" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=معسل'">
+                                <div class="item-content">
+                                    <h3 class="item-name">معسل</h3>
+                                    <div class="item-price">10</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه اص.jpeg" alt="معسل دندش" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=معسل+دندش'">
+                                <div class="item-content">
+                                    <h3 class="item-name">معسل دندش</h3>
+                                    <div class="item-price">10</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه اص.jpeg" alt="معسل الملوك" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=معسل+الملوك'">
+                                <div class="item-content">
+                                    <h3 class="item-name">معسل الملوك</h3>
+                                    <div class="item-price">10</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه اص.jpeg" alt="معسل مخصوص" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=معسل+مخصوص'">
+                                <div class="item-content">
+                                    <h3 class="item-name">معسل مخصوص</h3>
+                                    <div class="item-price">10</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه اص.jpeg" alt="معسل قص البرج" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=معسل+قص+البرج'">
+                                <div class="item-content">
+                                    <h3 class="item-name">معسل قص البرج</h3>
+                                    <div class="item-price">10</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه اص.jpeg" alt="معسل السلوم" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=معسل+السلوم'">
+                                <div class="item-content">
+                                    <h3 class="item-name">معسل السلوم</h3>
+                                    <div class="item-price">10</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- نكهات شيشة -->
+                        <div class="subcategory-header">
+                            <h4><i class="fas fa-cloud"></i> نكهات شيشة</h4>
+                        </div>
+                        
+                        <div class="menu-items-with-images">
+                            <div class="menu-item-card">
+                                <img src="images/شيشه تفاح 1.jpeg" alt="تفاح" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=تفاح'">
+                                <div class="item-content">
+                                    <h3 class="item-name">تفاح</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه فانليا 1.jpeg" alt="فانيليا" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=فانيليا'">
+                                <div class="item-content">
+                                    <h3 class="item-name">فانيليا</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه نعناع 1.jpeg" alt="نعناع" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=نعناع'">
+                                <div class="item-content">
+                                    <h3 class="item-name">نعناع</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه ريد بول 1.jpeg" alt="ريدبول" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ريدبول'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ريدبول</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه تويست 1.jpeg" alt="تويست" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=تويست'">
+                                <div class="item-content">
+                                    <h3 class="item-name">تويست</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه برتقان 1.jpeg" alt="برتقال" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=برتقال'">
+                                <div class="item-content">
+                                    <h3 class="item-name">برتقال</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه موز 1.jpeg" alt="موز" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=موز'">
+                                <div class="item-content">
+                                    <h3 class="item-name">موز</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه ايس كريم 1.jpeg" alt="آيس كريم" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=آيس+كريم'">
+                                <div class="item-content">
+                                    <h3 class="item-name">آيس كريم</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه فراوله شقطه 1.jpeg" alt="فراولة قشطة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=فراولة+قشطة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">فراولة / فراولة قشطة</h3>
+                                    <div class="item-price">40</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه لبان نعناع 1.jpeg" alt="لبان نعناع" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=لبان+نعناع'">
+                                <div class="item-content">
+                                    <h3 class="item-name">لبان نعناع</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه كابتشينو 1.jpeg" alt="كابتشينو" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كابتشينو'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كابتشينو</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه شوكلاته 1.jpeg" alt="شوكولاتة" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=شوكولاتة'">
+                                <div class="item-content">
+                                    <h3 class="item-name">شوكولاتة</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه علكه 1.jpeg" alt="علك" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=علك'">
+                                <div class="item-content">
+                                    <h3 class="item-name">علك</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه خوخ.jpg" alt="خوخ" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=خوخ'">
+                                <div class="item-content">
+                                    <h3 class="item-name">خوخ</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه كريز 1.jpeg" alt="كريز" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كريز'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كريز</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه كيوي.jpeg" alt="مانجو كيوي" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=مانجو+كيوي'">
+                                <div class="item-content">
+                                    <h3 class="item-name">مانجو كيوي</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه منجا.jpeg" alt="مانجو" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=مانجو'">
+                                <div class="item-content">
+                                    <h3 class="item-name">مانجو</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه كنتلوب.jpeg" alt="كانتلوب" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كانتلوب'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كانتلوب</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه كاندي كرش 1.jpeg" alt="كاندي كراش" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كاندي+كراش'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كاندي كراش</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه عنب.jpeg" alt="عنب" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=عنب'">
+                                <div class="item-content">
+                                    <h3 class="item-name">عنب</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه بطيخ.jpeg" alt="بطيخ" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=بطيخ'">
+                                <div class="item-content">
+                                    <h3 class="item-name">بطيخ</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه كولا.jpeg" alt="كولا" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كولا'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كولا</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه ليمون نعناع.jpeg" alt="ليمون نعناع" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ليمون+نعناع'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ليمون نعناع</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه كيوي.jpeg" alt="كيوي" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=كيوي'">
+                                <div class="item-content">
+                                    <h3 class="item-name">كيوي</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                            
+                            <div class="menu-item-card">
+                                <img src="images/شيشه ليمون نعناع.jpeg" alt="ليمون نعناع" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=ليمون+نعناع'">
+                                <div class="item-content">
+                                    <h3 class="item-name">ليمون بينا نعناع</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- عروض خاصة -->
+                    <div id="Msrobat khasa" class="menu-category">
+                        <div class="category-header">
+                            <h3><i class="fas fa-gift"></i> عروض خاصة</h3>
+                        </div>
+                        
+                        <div class="menu-items-with-images">
+                            <div class="menu-item-card">
+                                <div class="special-badge"><i class="fas fa-tag"></i> عرض</div>
+                                <img src="images/قهوه فرنساوي مع كروسو.jpeg" alt="قهوة فرنساوي مع كرواسون" class="item-image" onerror="this.src='https://via.placeholder.com/300x200/8B4513/FFFFFF?text=عرض+خاص'">
+                                <div class="item-content">
+                                    <h3 class="item-name">قهوة فرنساوي مع كرواسون</h3>
+                                    <div class="item-price">35</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <img src="images/logoooo.jpg" alt="الشعار" class="footer-logo">
+                
+                <div class="copyright">
+                    <p>جميع الحقوق محفوظة © 2024</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Function to show selected category
+        function showCategory(categoryId) {
+            // Hide all categories
+            const allCategories = document.querySelectorAll('.menu-category');
+            allCategories.forEach(cat => {
+                cat.classList.remove('active');
+            });
+            
+            // Show selected category
+            const selectedCategory = document.getElementById(categoryId);
+            if (selectedCategory) {
+                selectedCategory.classList.add('active');
+            }
+            
+            // Update active button
+            const allButtons = document.querySelectorAll('.filter-btn');
+            allButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Find and activate the clicked button
+            const clickedButton = document.querySelector(`[onclick="showCategory('${categoryId}')"]`);
+            if (clickedButton) {
+                clickedButton.classList.add('active');
+            }
+            
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add loading animation for images
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('.item-image');
+            images.forEach(img => {
+                img.addEventListener('load', function() {
+                    this.style.animation = 'fadeIn 0.5s ease';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
